@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="marca"><span class="marca-icone">▣</span> QUERY<span>QUEST</span></div>
+        <div class="status-topo"><span class="bolinha"></span> BANCO DE DADOS ONLINE</div>
+    </header>
+    <iframe
+  src=""
+  width="100%"
+  height="500"
+  frameborder="0"
+  allowfullscreen>
+</iframe>
+
+    <main class="container">
+        <section id="tela-inicio" class="painel tela-inicio">
+            <p class="sobretitulo">SIMULAÇÃO INTERATIVA • SQL</p>
+            <h1>Query<br><span>Quest</span></h1>
+            <p class="subtitulo">Um banco de dados precisa ser investigado. Use SQL de verdade para cumprir as tarefas.</p>
+            <div class="historia">
+                <h2>ANTES DE COMEÇAR</h2>
+                <p id="texto-historia">Cole aqui a sua história original no arquivo <strong>script.js</strong>, na variável <code>INTRO_STORY</code>. Ela será exibida nesta introdução, antes dos desafios.</p>
+            </div>
+            <button id="btn-iniciar" class="botao-principal">ENTRAR NO SISTEMA <span>→</span></button>
+            <p class="nota">3 níveis • 12 desafios • SQL executado em SQLite</p>
+        </section>
+
+        <section id="tela-jogo" class="escondido">
+            <div class="cabecalho-fase">
+                <div>
+                    <p class="sobretitulo">CENTRAL DE OPERAÇÕES</p>
+                    <h1 id="titulo-nivel">NÍVEL 1 — BÁSICO</h1>
+                </div>
+                <button id="btn-reiniciar" class="botao-secundario">Reiniciar jogo</button>
+            </div>
+
+            <nav id="abas-niveis" class="abas"></nav>
+
+            <div class="grade-jogo">
+                <aside class="painel tarefas">
+                    <p class="rotulo">LISTA DE OBJETIVOS</p>
+                    <div id="lista-tarefas"></div>
+                    <div class="progresso-area">
+                        <div class="progresso-texto"><span>PROGRESSO DO NÍVEL</span><strong id="texto-progresso">0/3</strong></div>
+                        <div class="barra"><div id="barra-progresso"></div></div>
+                    </div>
+                </aside>
+
+                <section class="painel desafio">
+                    <div class="desafio-topo">
+                        <span id="numero-desafio" class="etiqueta">DESAFIO 01</span>
+                        <span id="tema-desafio" class="tema">CONSULTA</span>
+                    </div>
+                    <h2 id="titulo-desafio">Carregando...</h2>
+                    <p id="descricao-desafio"></p>
+                    <div class="objetivo">
+                        <strong>O QUE VOCÊ PRECISA FAZER</strong>
+                        <p id="objetivo-desafio"></p>
+                    </div>
+                    <div class="estrutura">
+                        <div class="estrutura-topo">
+                            <strong>ESTRUTURA DO BANCO</strong>
+                            <button id="btn-esquema" class="link-botao">Atualizar esquema</button>
+                        </div>
+                        <pre id="esquema-banco"></pre>
+                    </div>
+                    <label for="editor-sql" class="rotulo">DIGITE SEU COMANDO SQL</label>
+                    <textarea id="editor-sql" spellcheck="false" placeholder="SELECT * FROM nome_da_tabela;"></textarea>
+                    <div class="acoes">
+                        <button id="btn-executar" class="botao-principal">EXECUTAR SQL <span>▶</span></button>
+                        <button id="btn-limpar" class="botao-secundario">Limpar</button>
+                    </div>
+                    <div id="mensagem" class="mensagem">Aguardando comando...</div>
+                    <div class="resultado">
+                        <div class="resultado-topo"><strong>RESULTADO DA EXECUÇÃO</strong><span id="estado-execucao">SEM EXECUÇÃO</span></div>
+                        <div id="saida-sql" class="saida"><p>O resultado do seu comando aparecerá aqui.</p></div>
+                    </div>
+                    <div id="area-proximo" class="proximo escondido">
+                        <p>Objetivo concluído! Você pode avançar.</p>
+                        <button id="btn-proximo" class="botao-principal">PRÓXIMO DESAFIO →</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section id="tela-final" class="painel tela-final escondido">
+            <p class="sobretitulo">SISTEMA RESTAURADO</p>
+            <h1>MISSÃO<br><span>CONCLUÍDA!</span></h1>
+            <p>Você concluiu os 12 desafios e demonstrou conhecimentos de SQL nos níveis básico, intermediário e avançado.</p>
+            <button id="btn-voltar" class="botao-principal">VOLTAR AO INÍCIO</button>
+        </section>
+    </main>
+
+    <footer>SQL GAME • Projeto educacional • Banco SQLite no navegador</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

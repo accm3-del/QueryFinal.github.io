@@ -1,0 +1,27 @@
+SQL GAME — ARQUIVO CORROMPIDO
+ARQUIVOS: index.html, style.css, script.js, MANUAL.md
+
+COMO ABRIR:
+1. Extraia o arquivo ZIP.
+2. Abra a pasta no Visual Studio Code.
+3. Abra index.html no navegador (pode usar a extensão Live Server).
+4. É necessária conexão com a internet para carregar SQL.js pelo CDN.
+
+IMPORTANTE — COLOCAR SUA HISTÓRIA:
+No início de script.js, procure:
+var INTRO_STORY = `...`;
+
+Apague apenas o texto de exemplo entre as crases e cole a história original que você escreveu. Não apague as crases.
+
+PUBLICAR ONLINE:
+1. Crie uma conta no GitHub, se ainda não tiver.
+2. Crie um repositório público.
+3. Envie os arquivos index.html, style.css e script.js para o repositório.
+4. Abra Settings > Pages.
+5. Em Build and deployment, selecione Deploy from a branch.
+6. Escolha a branch main e a pasta /root; salve.
+7. Aguarde o GitHub Pages gerar o endereço do jogo.
+O MANUAL.md pode ser enviado junto no repositório ou entregue separadamente.
+
+OBSERVAÇÃO:
+O jogo usa SQLite no navegador por meio de SQL.js. Não precisa instalar MySQL ou SQLite no computador.

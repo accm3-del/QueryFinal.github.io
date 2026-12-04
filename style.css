@@ -1,0 +1,521 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --fundo: #160d20;
+    --painel: #24142f;
+    --painel2: #321b40;
+    --borda: #51345f;
+    --texto: #f8eafa;
+    --suave: #bda6c5;
+    --verde: #ed91d5;
+    --azul: #c49aff;
+    --vermelho: #ff829f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 50% -20%, #542b63 0, var(--fundo) 48%);
+    color: var(--texto);
+    font-family: Manrope, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topo {
+    height: 68px;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(22, 13, 32, .85);
+}
+
+.marca {
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 17px;
+}
+
+.marca span:last-child { color: var(--verde); }
+.marca-icone { color: var(--verde); margin-right: 8px; }
+
+.status-topo, .sobretitulo, .rotulo, .etiqueta, .tema,
+.resultado-topo, .progresso-texto {
+    font-family: "DM Mono", monospace;
+    letter-spacing: 1px;
+}
+
+.status-topo { color: var(--suave); font-size: 11px; }
+
+.bolinha {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verde);
+    margin-right: 8px;
+    box-shadow: 0 0 10px var(--verde);
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: 38px auto 60px;
+}
+
+.painel {
+    background: linear-gradient(145deg, #2b1938, #1c1027);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    box-shadow: 0 20px 70px #0005;
+}
+
+.tela-inicio, .tela-final {
+    max-width: 760px;
+    margin: 55px auto;
+    padding: 55px clamp(22px, 7vw, 70px);
+    text-align: center;
+}
+
+.sobretitulo {
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 66px);
+    line-height: .98;
+    letter-spacing: -3px;
+    margin: 18px 0;
+}
+
+h1 span { color: var(--verde); }
+
+.subtitulo {
+    color: #d6c1df;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 0 auto 26px;
+}
+
+.historia {
+    text-align: left;
+    padding: 20px 22px;
+    margin: 28px 0;
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--azul);
+    border-radius: 9px;
+    background: #1b1025;
+}
+
+.historia h2 {
+    color: var(--azul);
+    font: 12px "DM Mono", monospace;
+    letter-spacing: 1px;
+}
+
+.historia p {
+    color: #d6c1df;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+code {
+    color: var(--verde);
+    font-family: "DM Mono", monospace;
+}
+
+.nota {
+    color: var(--suave);
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.botao-principal {
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 19px;
+    background: linear-gradient(110deg, #ed91d5, #c49aff);
+    color: #291332;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.botao-principal:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.botao-principal span { margin-left: 16px; }
+
+.botao-secundario {
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 11px 14px;
+    color: var(--suave);
+    background: #24152f;
+}
+
+.botao-secundario:hover {
+    color: var(--texto);
+    border-color: var(--azul);
+}
+
+.escondido { display: none !important; }
+
+.cabecalho-fase {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cabecalho-fase h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    letter-spacing: -1px;
+    margin: 7px 0;
+}
+
+.cabecalho-fase .sobretitulo { margin: 0; }
+
+.abas {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 17px;
+    flex-wrap: wrap;
+}
+
+.aba {
+    padding: 10px 15px;
+    border: 1px solid var(--borda);
+    color: var(--suave);
+    background: #24152f;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.aba.ativa {
+    border-color: var(--verde);
+    color: var(--verde);
+    background: #3a2040;
+}
+
+.aba:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.grade-jogo {
+    display: grid;
+    grid-template-columns: 275px minmax(0, 1fr);
+    gap: 17px;
+    align-items: start;
+}
+
+.tarefas, .desafio { padding: 22px; }
+
+.rotulo {
+    display: block;
+    color: var(--suave);
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+.item-tarefa {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #d2bfd9;
+    margin-bottom: 5px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.item-tarefa:hover:not(:disabled) {
+    background: #392344;
+}
+
+.item-tarefa.selecionada {
+    background: #402449;
+    border-color: #a75aab;
+    color: var(--texto);
+}
+
+.item-tarefa.concluida .check {
+    color: var(--verde);
+    border-color: var(--verde);
+}
+
+.item-tarefa:disabled { cursor: default; }
+
+.check {
+    flex: 0 0 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #80658d;
+    border-radius: 50%;
+    color: transparent;
+    font-size: 12px;
+}
+
+.progresso-area {
+    border-top: 1px solid var(--borda);
+    margin-top: 20px;
+    padding-top: 17px;
+}
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    color: var(--suave);
+    font-size: 9px;
+}
+
+.progresso-texto strong { color: var(--verde); }
+
+.barra {
+    height: 6px;
+    border-radius: 8px;
+    background: #493151;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.barra div {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #ed91d5, #c49aff);
+    transition: width .25s;
+}
+
+.desafio-topo {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.etiqueta, .tema {
+    font-size: 9px;
+    padding: 6px 8px;
+    border-radius: 5px;
+}
+
+.etiqueta {
+    background: #3b2850;
+    color: var(--azul);
+}
+
+.tema {
+    background: #482541;
+    color: var(--verde);
+}
+
+.desafio h2 {
+    font-size: 25px;
+    margin: 15px 0 7px;
+}
+
+.desafio > p {
+    color: #d2bfd9;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.objetivo {
+    padding: 14px 16px;
+    margin: 17px 0;
+    border-radius: 8px;
+    background: #20132c;
+    border: 1px solid var(--borda);
+}
+
+.objetivo strong, .estrutura strong, .resultado-topo strong {
+    font: 10px "DM Mono", monospace;
+    letter-spacing: 1px;
+    color: var(--azul);
+}
+
+.objetivo p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.estrutura { margin: 17px 0; }
+
+.estrutura-topo, .resultado-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link-botao {
+    background: none;
+    border: 0;
+    color: var(--azul);
+    font-size: 11px;
+}
+
+pre {
+    white-space: pre-wrap;
+    background: #1b1025;
+    border: 1px solid var(--borda);
+    padding: 12px;
+    border-radius: 7px;
+    color: #d4bde9;
+    font: 11px/1.7 "DM Mono", monospace;
+    overflow-x: auto;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    border: 1px solid #684778;
+    border-radius: 8px;
+    background: #190e24;
+    color: var(--verde);
+    padding: 14px;
+    font: 13px/1.6 "DM Mono", monospace;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 2px #ed91d51a;
+}
+
+.acoes {
+    display: flex;
+    gap: 9px;
+    margin-top: 11px;
+}
+
+.mensagem {
+    padding: 11px 13px;
+    margin-top: 14px;
+    border-radius: 7px;
+    background: #382443;
+    color: #e2cce9;
+    font-size: 12px;
+}
+
+.mensagem.sucesso {
+    background: #472344;
+    color: #f5a8dc;
+}
+
+.mensagem.erro {
+    background: #49212f;
+    color: #ffabbc;
+}
+
+.resultado {
+    margin-top: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.resultado-topo {
+    padding: 11px 13px;
+    background: #20132c;
+}
+
+.resultado-topo span {
+    color: var(--suave);
+    font-size: 9px;
+}
+
+.saida {
+    padding: 12px;
+    overflow-x: auto;
+    min-height: 60px;
+    font-size: 12px;
+}
+
+.saida p {
+    color: var(--suave);
+    margin: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 11px "DM Mono", monospace;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    color: var(--verde);
+    background: #392343;
+}
+
+td { color: #e0cfe7; }
+
+.proximo {
+    margin-top: 17px;
+    padding: 15px;
+    border: 1px solid #a75aab;
+    border-radius: 8px;
+    background: #39203d;
+}
+
+.proximo p {
+    color: var(--verde);
+    font-size: 13px;
+    margin-top: 0;
+}
+
+footer {
+    text-align: center;
+    color: #9c83a8;
+    font: 10px "DM Mono", monospace;
+    padding: 0 15px 25px;
+}
+
+@media (max-width: 780px) {
+    .grade-jogo { grid-template-columns: 1fr; }
+    .tarefas { order: 2; }
+    .desafio { order: 1; }
+
+    .cabecalho-fase {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .cabecalho-fase .botao-secundario {
+        font-size: 10px;
+    }
+
+    .tela-inicio, .tela-final {
+        margin-top: 20px;
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+}
